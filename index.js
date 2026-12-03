@@ -3,10 +3,13 @@ import express from "express";
 import cors from "cors";
 import { getDb } from "./src/db.js";
 import equipmentRoutes from "./src/routes/equipment.js";
+import userRoutes from "./src/routes/users.js";
+import favoriteRoutes from "./src/routes/favorites.js";
 
 const app = express();
 app.use("/equipment", equipmentRoutes);
-// more routes will be added in the next steps
+app.use("/users", userRoutes);
+app.use("/favorites", favoriteRoutes);
 const allowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((o) => o.trim())
