@@ -2,9 +2,11 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { getDb } from "./src/db.js";
+import equipmentRoutes from "./src/routes/equipment.js";
 
 const app = express();
-
+app.use("/equipment", equipmentRoutes);
+// more routes will be added in the next steps
 const allowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((o) => o.trim())

@@ -20,10 +20,11 @@ export const verifyToken = async (req, res, next) => {
     const dbUser = await users.findOne({ email });
     if (!dbUser) return res.status(401).json({ message: "User not found" });
 
-    req.user = {
+       req.user = {
       id: dbUser._id.toString(),
       email: dbUser.email,
       name: dbUser.name,
+      image: dbUser.image || "",
       role: dbUser.role || "customer",
     };
     next();
