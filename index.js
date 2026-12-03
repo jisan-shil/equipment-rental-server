@@ -6,12 +6,25 @@ import equipmentRoutes from "./src/routes/equipment.js";
 import userRoutes from "./src/routes/users.js";
 import favoriteRoutes from "./src/routes/favorites.js";
 import bookingRoutes from "./src/routes/bookings.js";
+import analyticsRoutes from "./src/routes/analytics.js";
+import { runBookingUpdate, startCron } from "./src/cron.js";
 
 const app = express();
 app.use("/equipment", equipmentRoutes);
 app.use("/users", userRoutes);
 app.use("/favorites", favoriteRoutes);
 app.use("/bookings", bookingRoutes);
+app.use("/analytics", analyticsRoutes);
+
+// triggered daily by Vercel Cron (or manually with the secret)
+app.get("/cron/update-bookings", async (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || req.headers.authorization !== `Bearer ${secret}`) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+  res.json(await runBookingUpdate());
+});
+
 const allowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((o) => o.trim())
@@ -52,7 +65,9 @@ app.use((err, req, res, next) => {
 
 const port = process.env.PORT || 5000;
 if (!process.env.VERCEL) {
-  app.listen(port, () => console.log(`Server running on port ${port}`));
+  app.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+    startCron();
+  });
 }
-
 export default app;
