@@ -5,11 +5,13 @@ import { getDb } from "./src/db.js";
 import equipmentRoutes from "./src/routes/equipment.js";
 import userRoutes from "./src/routes/users.js";
 import favoriteRoutes from "./src/routes/favorites.js";
+import bookingRoutes from "./src/routes/bookings.js";
 
 const app = express();
 app.use("/equipment", equipmentRoutes);
 app.use("/users", userRoutes);
 app.use("/favorites", favoriteRoutes);
+app.use("/bookings", bookingRoutes);
 const allowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((o) => o.trim())
